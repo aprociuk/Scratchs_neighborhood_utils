@@ -100,6 +100,15 @@ def compare_dfs(df_comp, df_base, key_vars, diff_var):
     return status_str, df_diff
 
 
-def all_comps(df_comp, df_base, key_vars, diff_var):
+def all_comps(
+    base_uber_sprite_list, 
+    base_plain_sprite_list, 
+    base_plain_prop_list,
+    comp_uber_sprite_list, 
+    comp_plain_sprite_list, 
+    comp_plain_prop_list
+):
+    #Compare uber sprite indices
+    if 
 
 
