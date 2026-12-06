@@ -93,7 +93,13 @@ def compare_dfs(df_comp, df_base, key_vars, diff_var):
                 &
                 (df_diff_pre[f"Base: {diff_var}"].isna()) 
             ) |
-            (df_diff_pre[f"Compare: {diff_var}"] != df_diff_pre[f"Base: {diff_var}"])
+            ( 
+                (~df_diff_pre[f"Compare: {diff_var}"].isna()) 
+                &
+                (~df_diff_pre[f"Base: {diff_var}"].isna()) 
+                &
+                (df_diff_pre[f"Compare: {diff_var}"] != df_diff_pre[f"Base: {diff_var}"])
+            )
         ]
     
     # Return table of differences
@@ -109,6 +115,6 @@ def all_comps(
     comp_plain_prop_list
 ):
     #Compare uber sprite indices
-    if 
+    return 0
 
 
