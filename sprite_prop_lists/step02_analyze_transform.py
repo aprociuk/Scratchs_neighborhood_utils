@@ -115,17 +115,20 @@ def all_comps(
     comp_plain_prop_list
 ):
     #Compare uber sprite indices
-    status_str, df_diff = compare_dfs(
-        comp_uber_sprite_list, 
-        base_uber_sprite_list, 
-        key_vars = 'uber_id', 
-        diff_var = 'uber_id'
-    )
+    if not comp_uber_sprite_list.empty and not base_uber_sprite_list.empty:
+        status_str, uber_id_diff = compare_dfs(
+            comp_uber_sprite_list, 
+            base_uber_sprite_list, 
+            key_vars = 'uber_id', 
+            diff_var = 'uber_id'
+        )
+    else:
+        uber_id_diff = pd.DataFrame()
     
     # Return status string and all diff tables
     return (
         status_str, 
-        df_diff
+        uber_id_diff
     )
 
 
