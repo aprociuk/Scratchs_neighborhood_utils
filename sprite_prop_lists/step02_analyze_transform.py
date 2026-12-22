@@ -58,20 +58,27 @@ def compare_dfs(df_comp, df_base, key_vars, diff_var):
         status_str = f"\nINTERNAL ERROR: Unable to compare.  {diff_var} is not a single variable."
         return pd.DataFrame()
     else:
+        status_str = None
+        
         # Create list of all relevant variables
-        if isinstance(key_vars, list):
-            all_vars = key_vars
+        if not isinstance(key_vars, list):
+            key_vars = [key_vars]
+        all_vars = key_vars
+        
+        if diff_var not in all_vars:
             all_vars.append(diff_var)
-        else:
-            all_vars = [key_vars, diff_var]
         
         # Deduplicate dfs
-        df_comp_ddup = df_comp[[all_vars]].drop_duplicates()
-        df_base_ddup = df_base[[all_vars]].drop_duplicates()
+        df_comp_ddup = df_comp[all_vars].drop_duplicates()
+        df_base_ddup = df_base[all_vars].drop_duplicates()
         
         # Create Compare and Base variable to compare
         df_comp_ddup[f"Compare: {diff_var}"] = df_comp_ddup[diff_var]
         df_base_ddup[f"Base: {diff_var}"] = df_base_ddup[diff_var]
+        
+        if diff_var not in key_vars:
+            df_comp_ddup = df_comp_ddup.drop(columns=[diff_var])
+            df_base_ddup = df_base_ddup.drop(columns=[diff_var])
         
         # Merge df_comp to df_base by key_vars
         # Drop original diff_var
@@ -79,7 +86,7 @@ def compare_dfs(df_comp, df_base, key_vars, diff_var):
             df_comp_ddup, df_base_ddup,
             on = key_vars,
             how = "outer"
-        ).drop(columns=diff_var)
+        ).drop(columns=[diff_var])
         
         # Keep only differences
         df_diff = df_diff_pre[
