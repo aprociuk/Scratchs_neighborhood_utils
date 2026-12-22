@@ -130,6 +130,7 @@ def all_comps(
             diff_var = 'uber_id'
         )
     else:
+        status_str = "WARNING: Empty base or comparison uber sprite list -- unable to generate comparison on uber_id."
         uber_id_diff = pd.DataFrame()
     
     # Return status string and all diff tables
