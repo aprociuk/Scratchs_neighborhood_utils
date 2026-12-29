@@ -18,7 +18,7 @@ def showtbl(df, maxBytes=0, scrollable=True, stateSave=True,  table_id="my_uniqu
                 df, 
                 layout={"top1": "searchBuilder"},
                 maxBytes=maxBytes, 
-                column_filters="header", 
+                #column_filters="header", 
                 stateSave=stateSave,
                 table_id=table_id,
                 scrollY="350px", 
@@ -30,7 +30,7 @@ def showtbl(df, maxBytes=0, scrollable=True, stateSave=True,  table_id="my_uniqu
                 df, 
                 layout={"top1": "searchBuilder"},
                 maxBytes=maxBytes, 
-                column_filters="header",
+                #column_filters="header",
                 stateSave=stateSave,
                 table_id=table_id
             )
@@ -40,7 +40,7 @@ def showtbl(df, maxBytes=0, scrollable=True, stateSave=True,  table_id="my_uniqu
                 df, 
                 layout={"top1": "searchBuilder"},
                 maxBytes=maxBytes, 
-                column_filters="header", 
+                #column_filters="header", 
                 stateSave=stateSave,
                 table_id=table_id,
                 scrollY="350px", 
@@ -52,7 +52,7 @@ def showtbl(df, maxBytes=0, scrollable=True, stateSave=True,  table_id="my_uniqu
                 df, 
                 layout={"top1": "searchBuilder"},
                 maxBytes=maxBytes, 
-                column_filters="header",
+                #column_filters="header",
                 stateSave=stateSave,
                 table_id=table_id
             )
