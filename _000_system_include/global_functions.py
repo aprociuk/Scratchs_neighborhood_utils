@@ -16,6 +16,7 @@ def showtbl(df, maxBytes=0, scrollable=True, stateSave=True,  table_id="my_uniqu
         if scrollable:
             return to_html_datatable(
                 df, 
+                layout={"top1": "searchBuilder"},
                 maxBytes=maxBytes, 
                 column_filters="header", 
                 stateSave=stateSave,
@@ -27,6 +28,7 @@ def showtbl(df, maxBytes=0, scrollable=True, stateSave=True,  table_id="my_uniqu
         else:
             return to_html_datatable(
                 df, 
+                layout={"top1": "searchBuilder"},
                 maxBytes=maxBytes, 
                 column_filters="header",
                 stateSave=stateSave,
@@ -36,6 +38,7 @@ def showtbl(df, maxBytes=0, scrollable=True, stateSave=True,  table_id="my_uniqu
         if scrollable:
             show(
                 df, 
+                layout={"top1": "searchBuilder"},
                 maxBytes=maxBytes, 
                 column_filters="header", 
                 stateSave=stateSave,
@@ -47,6 +50,7 @@ def showtbl(df, maxBytes=0, scrollable=True, stateSave=True,  table_id="my_uniqu
         else:
             Show(
                 df, 
+                layout={"top1": "searchBuilder"},
                 maxBytes=maxBytes, 
                 column_filters="header",
                 stateSave=stateSave,

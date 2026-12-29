@@ -16,18 +16,18 @@ def create_sprite_prop_roadmap(params):
         
         create table sprite_prop_roadmap as
         select a.uber_id,
-               a.sprite_id,
+               coalesce(a.sprite_id, b.sprite_id) as sprite_id,
                c.prop_id,
                c.value as costume_name
         from uber_xwalk a
-        inner join ( 
+        full join ( 
             select * 
             from sprite_costumes_main
             where first_costume is not NULL and 
                   last_costume is not NULL
         ) b
         on a.sprite_id = b.sprite_id
-        inner join (
+        full join (
             select *
             from plain_prop_list
             where keyword like 'costume_name%'
