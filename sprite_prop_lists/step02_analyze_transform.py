@@ -14,9 +14,11 @@ def create_sprite_prop_roadmap(params):
     cursor.executescript('''
         drop table if exists sprite_prop_roadmap;
         
-        create table sprite_prop_roadmap as
+        create temp table roadmap_root as
         select a.uber_id,
                coalesce(a.sprite_id, b.sprite_id) as sprite_id,
+               b.first_costume,
+               b.last_costume,
                c.prop_id,
                c.value as costume_name
         from uber_xwalk a
@@ -38,6 +40,25 @@ def create_sprite_prop_roadmap(params):
                  a.sprite_id,
                  c.prop_id,
                  c.value;
+        
+        create table sprite_prop_roadmap as
+        select a.uber_id,
+               a.sprite_id,
+               a.prop_id,
+               a.costume_name
+        from roadmap_root a
+        left join (
+            /* Even if psrites get repeated multiple times in 
+               roadmap_root, each sprite should have the same
+               set of distinct propps.  So making this count
+               off of roadmap_root should work.
+            */
+            select sprite_id,
+                   count(distinct prop_id) as num_props
+            from roadmap_root
+            group by sprite_id
+        ) b
+        on a.sprite_id == b.sprite_id
     ''')
     
     sprite_prop_roadmap = pd.read_sql_query(
