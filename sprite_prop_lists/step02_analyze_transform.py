@@ -20,7 +20,10 @@ def create_sprite_prop_roadmap(params):
                b.first_costume,
                b.last_costume,
                c.prop_id,
-               c.value as costume_name
+               c.value as costume_name,
+               case when ( a.sprite_id is not null and b.sprite_id is null )
+                    then 1 else 0
+               end as missing_sprite
         from uber_xwalk a
         full join ( 
             select * 
@@ -55,6 +58,8 @@ def create_sprite_prop_roadmap(params):
                            )
                          )
                          then 'WARNING: Props not defined for the given sprite.'
+                    when a.missing_sprite == 1 
+                         then 'WARNING: Undefined sprite linked to this uber sprite.'
                     else ''
                end as notes
         from roadmap_root a
@@ -69,7 +74,7 @@ def create_sprite_prop_roadmap(params):
             from roadmap_root
             group by sprite_id
         ) b
-        on a.sprite_id == b.sprite_id
+        on a.sprite_id == b.sprite_id;
     ''')
     
     sprite_prop_roadmap = pd.read_sql_query(
