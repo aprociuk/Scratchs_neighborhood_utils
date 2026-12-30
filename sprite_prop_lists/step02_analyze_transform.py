@@ -14,6 +14,17 @@ def create_sprite_prop_roadmap(params):
     cursor.executescript('''
         drop table if exists sprite_prop_roadmap;
         
+        create temp table sprites_plain as
+        select *, 'plain' as sprite_type
+        from sprite_costumes_main;
+        
+        create temp table sprites_landmark as
+        select sprite_id,
+               prop_id as first_costume,
+               prop_id as last_costume,
+               concat('landmark - type ', landmark_sprite) as sprite_type
+        from landmarks_xwalk;
+        
         create temp table roadmap_root as
         select a.uber_id,
                coalesce(a.sprite_id, b.sprite_id) as sprite_id,
