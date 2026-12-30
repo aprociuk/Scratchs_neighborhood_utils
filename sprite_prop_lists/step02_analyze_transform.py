@@ -45,7 +45,18 @@ def create_sprite_prop_roadmap(params):
         select a.uber_id,
                a.sprite_id,
                a.prop_id,
-               a.costume_name
+               a.costume_name,
+               case when ( 
+                           a.sprite_id is not null 
+                           and 
+                           (  a.prop_id is null 
+                              or 
+                              b.num_props < a.last_costume - a.first_costume + 1
+                           )
+                         )
+                         then 'WARNING: Props not defined for the given sprite.'
+                    else ''
+               end as notes
         from roadmap_root a
         left join (
             /* Even if psrites get repeated multiple times in 
