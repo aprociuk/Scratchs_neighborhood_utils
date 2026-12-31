@@ -25,9 +25,15 @@ def create_sprite_prop_roadmap(params):
                concat('landmark - type ', landmark_sprite) as sprite_type
         from landmarks_xwalk;
         
+        create temp table sprites as
+        select * from sprites_plain
+        union all
+        select * from sprites_landmark;
+        
         create temp table roadmap_root as
         select a.uber_id,
                coalesce(a.sprite_id, b.sprite_id) as sprite_id,
+               b.sprite_type,
                b.first_costume,
                b.last_costume,
                c.prop_id,
@@ -38,7 +44,7 @@ def create_sprite_prop_roadmap(params):
         from uber_xwalk a
         full join ( 
             select * 
-            from sprite_costumes_main
+            from sprites
             where first_costume is not NULL and 
                   last_costume is not NULL
         ) b
@@ -58,6 +64,7 @@ def create_sprite_prop_roadmap(params):
         create table sprite_prop_roadmap as
         select a.uber_id,
                a.sprite_id,
+               a.sprite_type,
                a.prop_id,
                a.costume_name,
                case when ( 
